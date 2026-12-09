@@ -1,21 +1,38 @@
 # DropBridge
 
-**Smooth, private, two-way sharing between your phone (Android & iPhone) and laptop — with zero social logins, zero background battery drain, and zero QR rescanning.**
+**Local-first, zero-battery-drain sharing between your phone (Android & iPhone) and laptop — with zero social logins, zero cloud accounts required, and a crisp Optical Monolith Lite interface.**
 
-Tap **Share → DropBridge** inside Instagram, Photos, YouTube, Safari, Chrome, or Files on your phone and it lands straight in your laptop inbox & browser extension in under a second. Send browser tabs, links, screenshots, or files right back to your phone anytime.
+Tap **Share → DropBridge** inside Instagram, Photos, YouTube, Safari, Chrome, or Files on your phone and it lands straight in your laptop tray hub, dashboard, and browser extension in under a second. Send browser tabs, links, screenshots, or files right back to your phone anytime.
 
 ---
 
-## Download Installers (`v1.0.0`)
+## Download Installers (`v2.1.0`)
 
-All ready-to-install files are hosted under **[Releases](https://github.com/nizarkadri/dropbridge-app/releases/latest)**:
+All ready-to-install binaries are hosted under **[Releases](https://github.com/nizarkadri/dropbridge-app/releases/latest)**:
 
 | Platform | Download | How to Install |
 | :--- | :--- | :--- |
-| **Laptop Hub (Windows / macOS / Linux)** | [`DropBridge-Laptop-Hub.zip`](https://github.com/nizarkadri/dropbridge-app/releases/latest/download/DropBridge-Laptop-Hub.zip) | Unzip → double-click `start.bat` on Windows (or run `npm start`). Requires **Node.js 22.13+**. |
-| **Android App** | [`DropBridge.apk`](https://github.com/nizarkadri/dropbridge-app/releases/latest/download/DropBridge.apk) | Copy to your Android phone and tap to install (or `adb install -r DropBridge.apk`). |
-| **iPhone App (iOS)** | [`DropBridge.ipa`](https://github.com/nizarkadri/dropbridge-app/releases/latest/download/DropBridge.ipa) | Install via [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io), or Xcode (includes native iOS **Share Extension**). |
-| **Chrome / Edge Extension** | [`DropBridge-Extension.zip`](https://github.com/nizarkadri/dropbridge-app/releases/latest/download/DropBridge-Extension.zip) | Unzip → open `chrome://extensions` or `edge://extensions` → **Developer mode** → **Load unpacked**. |
+| **Windows Desktop App** | [`DropBridge-Setup-2.1.0.exe`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-Setup-2.1.0.exe) | Run the installer (bundles the local Hub, tray icon, and floating Drop Orb — no Node.js required). On SmartScreen, click **More info → Run anyway**. |
+| **macOS (Apple Silicon)** | [`DropBridge-2.1.0-arm64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-arm64.dmg) | Open `.dmg` and drag **DropBridge** to **Applications**. For unsigned Gatekeeper prompt: **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/DropBridge.app`). |
+| **macOS (Intel)** | [`DropBridge-2.1.0-x64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-x64.dmg) | Open `.dmg` and drag **DropBridge** to **Applications**. Same unsigned Gatekeeper note above. |
+| **Android App** | [`DropBridge-2.1.0.apk`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0.apk) | Copy to your Android phone and tap to install (or `adb install -r DropBridge-2.1.0.apk`). |
+| **iPhone App (iOS)** | [`DropBridge-2.1.0.ipa`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0.ipa) | Unsigned `.ipa` with App-Group-free native iOS **Share Extension**. Sideload via [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io), or [SideStore](https://sidestore.io) (works with a free Apple ID). |
+| **Chrome / Edge Extension** | [`DropBridge-Extension-2.1.0.zip`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-Extension-2.1.0.zip) | Unzip → open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → **Load unpacked**. |
+
+> **Unsigned App Notes:** DropBridge desktop builds are currently unsigned indie releases.
+> - **Windows SmartScreen:** Click **More info → Run anyway**.
+> - **macOS Gatekeeper:** Go to **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr /Applications/DropBridge.app` in Terminal.
+
+---
+
+## What's New in `v2.1.0`
+
+- **Optical Monolith Lite UI + Theme Toggle:** High-contrast **Obsidian Matte Black** and **White** themes unified across the laptop dashboard, mobile app, desktop floating Drop Orb, and Chrome/Edge extension.
+- **Safe-by-Default Guest Admission & Role Promotion:** New incoming pairings start as temporary **Guests** (24h expiry) and can be promoted or demoted anytime (**Guest ↔ Friend ↔ Trusted Member**) with strict per-role isolation.
+- **Discoverability Iris:** Toggle Hub LAN discoverability (`UDP` + `mDNS`) on or off at runtime directly from the dashboard.
+- **Per-Drop Share Grants:** Grant individual Library drops to specific connected devices without exposing the rest of your private feed.
+- **2+ Hub Share Sheet Destination Selector & Live Online LEDs:** When connected to multiple Hubs on mobile, pick the destination Hub right from the Share Sheet and see live Hub online status LEDs.
+- **Zero-Dependency Native Desktop App:** Standalone Windows installer and macOS (`arm64` & `x64`) `.dmg` bundles featuring a system tray controller, draggable floating Drop Orb with full-screen suppression, and instant Quick Drop.
 
 ---
 
@@ -23,32 +40,29 @@ All ready-to-install files are hosted under **[Releases](https://github.com/niza
 
 - **No social accounts logged in on both devices** — share Instagram posts, Reels, YouTube links, photos, notes, and files without keeping WhatsApp/Telegram/Instagram logged in on your laptop.
 - **0% background battery drain on phone** — nothing stays connected in the background. The phone app only wakes when you tap **Share** or open your synced feed.
-- **Pair ONCE forever (no QR scanning)** — discovers your laptop on Wi-Fi and pairs permanently with a single **Approve Forever** click on your laptop.
+- **100% local & private** — everything stays on your laptop in a local SQLite database with per-device authentication tokens.
 - **Native OS Share Sheet** — appears directly inside Instagram, Photos, Safari, Chrome, YouTube, and Files on both Android and iOS.
-- **100% local & private** — everything stays on your laptop in a local SQLite database with a private device token.
 
 ---
 
 ## Quick Setup (2 Minutes)
 
-### 1. Run the Laptop Hub
-1. Install **Node.js 22.13+** from https://nodejs.org (if not already installed).
-2. Download and unzip **`DropBridge-Laptop-Hub.zip`**.
-3. Double-click **`start.bat`** on Windows (or run `npm start` in Terminal on macOS/Linux).
-4. Your Laptop Inbox opens automatically at **`http://localhost:4747`**.
-   - When Windows Firewall prompts for Node.js, click **Allow** so your phone on the same Wi-Fi can reach your laptop.
+### 1. Install the Laptop Desktop App
+1. Install **`DropBridge-Setup-2.1.0.exe`** (Windows) or **`DropBridge-2.1.0-{arm64,x64}.dmg`** (macOS).
+2. Launch **DropBridge** — the local Hub starts automatically on port `4747` with a system tray icon and draggable floating Drop Orb.
+   - If Windows Firewall prompts for **DropBridge**, allow access on your Wi-Fi network so your phone can reach your laptop.
 
-### 2. Add the Chrome / Edge Browser Extension
-1. Download and unzip **`DropBridge-Extension.zip`**.
+### 2. Add the Chrome / Edge Browser Extension (Optional)
+1. Download and unzip **`DropBridge-Extension-2.1.0.zip`**.
 2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge).
-3. Turn ON **Developer mode** (top right) → click **Load unpacked** → select the unzipped `extension` folder.
-4. Pin **DropBridge** to your toolbar for live unread badges, click-to-open desktop notifications, and 1-click **"Send Current Tab to Phone"**.
+3. Turn ON **Developer mode** → click **Load unpacked** → select the unzipped folder.
+4. Pin **DropBridge** to your toolbar for live unread badges, click-to-open notifications, and 1-click **"Send Current Tab"**.
 
-### 3. Install & Pair Your Phone (Once Forever)
-- **Android:** Download **`DropBridge.apk`** on your phone and tap to install.
-- **iPhone:** Download **`DropBridge.ipa`** on your computer and install via [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io). On your iPhone, trust your Apple ID in **Settings → General → VPN & Device Management**, and turn ON **Settings → Privacy & Security → Local Network → DropBridge**.
-- **Pair Once:** Open **DropBridge** on your phone (on the same Wi-Fi as your laptop) → tap **Connect Once** next to your laptop *(or enter the Wi-Fi IP shown in the laptop terminal)* → click **✓ Approve Forever** on `http://localhost:4747`.
+### 3. Install & Pair Your Phone
+- **Android:** Install **`DropBridge-2.1.0.apk`** directly on your phone.
+- **iPhone:** Sideload **`DropBridge-2.1.0.ipa`** using [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io), or [SideStore](https://sidestore.io). Trust your developer profile in **Settings → General → VPN & Device Management**, and allow **Settings → Privacy & Security → Local Network → DropBridge**.
+- **Pair on Wi-Fi:** Open **DropBridge** on your phone on the same Wi-Fi as your laptop → tap your discovered Hub → approve the connection on your laptop dashboard (promotable to **Trusted Member** or **Friend** anytime).
 
-### 4. Share Anything!
+### 4. Share Anything
 - **Phone → Laptop:** Tap **Share → DropBridge** in Instagram, Photos, YouTube, Safari, Chrome, or Files.
-- **Laptop → Phone:** Click the Chrome/Edge extension button (**Send Current Tab to Phone**), right-click any link/image, or drag-and-drop files into `http://localhost:4747`.
+- **Laptop → Phone:** Drop files/links onto the floating **Drop Orb**, use the Chrome/Edge extension, or drag-and-drop into `http://localhost:4747`.
