@@ -13,15 +13,23 @@ All ready-to-install binaries are hosted under **[Releases](https://github.com/n
 | Platform | Download | How to Install |
 | :--- | :--- | :--- |
 | **Windows Desktop App** | [`DropBridge-Setup-2.1.0.exe`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-Setup-2.1.0.exe) | Run the installer (bundles the local Hub, tray icon, and floating Drop Orb — no Node.js required). On SmartScreen, click **More info → Run anyway**. |
-| **macOS (Apple Silicon)** | [`DropBridge-2.1.0-arm64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-arm64.dmg) | Open `.dmg` and drag **DropBridge** to **Applications**. For unsigned Gatekeeper prompt: **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/DropBridge.app`). |
-| **macOS (Intel)** | [`DropBridge-2.1.0-x64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-x64.dmg) | Open `.dmg` and drag **DropBridge** to **Applications**. Same unsigned Gatekeeper note above. |
+| **macOS (Apple Silicon)** | [`DropBridge-2.1.0-arm64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-arm64.dmg) | Run `xattr -cr ~/Downloads/DropBridge-2.1.0-arm64.dmg`, open `.dmg`, and drag **DropBridge** to **Applications** (see macOS Apple Silicon note below if Gatekeeper says *"damaged"*). |
+| **macOS (Intel)** | [`DropBridge-2.1.0-x64.dmg`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0-x64.dmg) | Open `.dmg` and drag **DropBridge** to **Applications**. Same unsigned Gatekeeper note below. |
 | **Android App** | [`DropBridge-2.1.0.apk`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0.apk) | Copy to your Android phone and tap to install (or `adb install -r DropBridge-2.1.0.apk`). |
 | **iPhone App (iOS)** | [`DropBridge-2.1.0.ipa`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-2.1.0.ipa) | Unsigned `.ipa` with App-Group-free native iOS **Share Extension**. Sideload via [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io), or [SideStore](https://sidestore.io) (works with a free Apple ID). |
 | **Chrome / Edge Extension** | [`DropBridge-Extension-2.1.0.zip`](https://github.com/nizarkadri/dropbridge-app/releases/download/v2.1.0/DropBridge-Extension-2.1.0.zip) | Unzip → open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → **Load unpacked**. |
 
 > **Unsigned App Notes:** DropBridge desktop builds are currently unsigned indie releases.
 > - **Windows SmartScreen:** Click **More info → Run anyway**.
-> - **macOS Gatekeeper:** Go to **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr /Applications/DropBridge.app` in Terminal.
+> - **macOS (Apple Silicon M1–M4) — *"is damaged and can't be opened"*:** macOS attaches a download quarantine flag (`com.apple.quarantine`) and misleadingly reports unsigned ARM64 apps/DMGs as *"damaged"*. Clear quarantine in **Terminal**:
+>   ```bash
+>   # 1. Clear quarantine on the downloaded .dmg, then open it & drag DropBridge to Applications:
+>   xattr -cr ~/Downloads/DropBridge-2.1.0-arm64.dmg
+>
+>   # 2. If launching DropBridge from Applications still warns, clear & ad-hoc sign the app:
+>   xattr -cr /Applications/DropBridge.app && codesign --force --deep --sign - /Applications/DropBridge.app
+>   ```
+> - **macOS (Intel):** Go to **System Settings → Privacy & Security → Open Anyway**, or run `xattr -cr /Applications/DropBridge.app` in Terminal.
 
 ---
 
